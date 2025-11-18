@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Papillon's Cafe Rhinelander - Breakfast & Lunch</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --accent-color: #228B22;
+            --light-bg: #FFF8DC;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('IMG/Papillons inside.webp') center/cover;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            margin-bottom: 1rem;
+        }
+
+        .hero-section p {
+            font-size: 1.5rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-section {
+                height: 400px;
+                padding: 1rem;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+
+            .hours-badge {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .menu-category {
+                font-size: 1.3rem;
+            }
+
+            .info-card {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .info-card i {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 1.75rem;
+            }
+
+            .hero-section p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .btn {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+
+        .info-card {
+            background-color: var(--light-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .menu-section {
+            background-color: #f8f9fa;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .menu-item h5 {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-item p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .menu-category {
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+
+        .menu-category:first-child {
+            margin-top: 0;
+        }
+
+        .menu-category i {
+            margin-right: 0.5rem;
+        }
+
+        .menu-subcategory {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            border-left: 3px solid var(--secondary-color);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+        }
+
+        .hours-badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        .open-status {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 0.5rem;
+        }
+
+        .open-status.open {
+            color: var(--accent-color);
+        }
+
+        .open-status.closed {
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-coffee"></i> Papillon's Cafe Rhinelander</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#come">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#map">Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1>Welcome to Papillon's Cafe</h1>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem; font-weight: bold;">Established 1981</p>
+            <i class="fas fa-heart"></i> <h2>The Heart of Rhinelander</h2> <i class="fas fa-heart"></i><br><br>
+            <p>Rhinelander's Favorite Breakfast & Lunch Spot</p>
+            <div class="hours-badge">Open Tue-Sat 7:00 AM - 3:00 PM CT</div>
+            <div id="openStatus" class="open-status"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Why Visit Us?</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <i class="fas fa-clock"></i>
+                        <h4>Daily Hours</h4>
+                        <p>Tuesday - Saturday<br>7:00 AM - 3:00 PM<br>Central Time<br><small class="text-muted">Closed Sunday & Monday</small></p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <i class="fas fa-utensils"></i>
+                        <h4>Homestyle Cooking</h4>
+                        <p>We create delicious homestyle meals that warm your heart and satisfy your appetite.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-card text-center">
+                        <i class="fas fa-heart"></i>
+                        <h4>Family Friendly</h4>
+                        <p>A cozy atmosphere perfect for families, friends, and solo diners enjoying great food.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-5 menu-section">
+        <div class="container">
+            <h2 class="section-title text-center">Our Menu</h2>
+            
+            <!-- Rise n' Shine Breakfast Section -->
+            <div class="menu-category">
+                <i class="fas fa-sun"></i> Rise n' Shine Breakfast!
+            </div>
+            
+            <!-- Specialties Subsection -->
+            <h4 class="menu-subcategory">Specialties</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Whole Hog <span class="float-end text-muted">$12.99</span></h5>
+                        <p class="text-muted">Three eggs, two slices of bacon, two sausage links, one slice of ham, and a choice of potato. Served with a choice of toast or a pancake</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Papillon's Plateful <span class="float-end text-muted">$12.99</span></h5>
+                        <p class="text-muted">Three eggs, choice of potato, two slices of bacon, two sausage links and French toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Corned Beef Hash <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Crispy hash served with two eggs and toast</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Papillon's Starter <span class="float-end text-muted">$9.49</span></h5>
+                        <p class="text-muted">Two eggs, toast, and a choice of meat or potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Eye Opener <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Two eggs, a pancake, a choice of potato, toast, and choice of meat</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Country Fried Steak <span class="float-end text-muted">$13.49</span></h5>
+                        <p class="text-muted">Seasoned breaded steak smothered in creamy sausage gravy, two eggs, toast, and choice of potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>2x2x2 <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Two eggs any style, two sausage links or bacon, and two pancakes or French toast</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Sunrise Special <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Two eggs of any style served with your choice of meat, potato, and toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Eggs Benedict <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">English muffin with ham, eggs, Hollandaise sauce, and choice of potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Steak & Eggs <span class="float-end text-muted">$14.99</span></h5>
+                        <p class="text-muted">Juicy steak served with two eggs any style, toast, and your choice of potato</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Biscuits & Gravy <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Two biscuits topped with creamy sausage gravy, served with two eggs</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Breakfast Burrito <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Sausage, bacon, pepper jack cheese, egg, salsa, and sour cream, rolled in a warm tortilla. Served with a side of Mexican fries</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Omelets Section -->
+            <h4 class="menu-subcategory">Omelets</h4>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Our three-egg omelets are served with a choice of potato and toast</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Greek Omelet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Gyro meat, feta, spinach, and black olives</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Denver Omelet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Ham, cheese, onions, and green peppers</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>South of the Border Omelet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">A taste of Mexico rolled in an omelet. Seasoned beef, tomatoes, onions, cheese, and salsa</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Ham & Cheese <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Three-egg omelet served with ham and cheese. The classic that never gets old</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Farmer's Omelet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Hashbrowns with ham, green peppers, tomatoes, onions, and cheese, for that down-home taste</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Cheese Omelet <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Three-egg omelet with choice of cheese</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waffles, French Toast & Pancakes Section -->
+            <h4 class="menu-subcategory">Waffles, French Toast & Pancakes</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Belgian Waffle <span class="float-end text-muted">$7.99</span></h5>
+                        <p class="text-muted">Belgian waffle made fresh! <br><small>Add blueberries or strawberries & whipped cream +$1.99<br>Add two eggs +$2.99</small></p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>French Toast <span class="float-end text-muted">$8.49</span></h5>
+                        <p class="text-muted">Three thick slices; battered and grilled <br><small>Add two eggs +$2.99</small></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Pancakes <span class="float-end text-muted">$6.99</span></h5>
+                        <p class="text-muted">Two pancakes grilled fresh <br><small>Add two eggs +$2.99</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skillets Section -->
+            <h4 class="menu-subcategory">Skillets</h4>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with two eggs and toast</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Kielbasa Skillet <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Grilled Kielbasa served with cheese sauce and a choice of potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Papillon's Skillet <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Diced ham, bacon, sausage, green peppers, onions, and cheese sauce over your choice of potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Mexican Skillet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Diced onions, tomatoes, taco meat and cheddar cheese over your choice of potato. Served with sour cream and salsa</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Denver Skillet <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Diced ham, onions, green peppers, and cheese sauce over your choice of potato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Veggie Skillet <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Diced onions, tomatoes, green peppers, mushrooms, and cheese sauce over your choice of potato</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakfast Sandwiches Section -->
+            <h4 class="menu-subcategory">Breakfast Sandwiches</h4>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with hashbrowns or American fries</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Classic Breakfast Sandwich <span class="float-end text-muted">$9.49</span></h5>
+                        <p class="text-muted">Choice of ham, bacon, or sausage with scrambled eggs, American cheese on English muffin or croissant</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Breakfast Wrap <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Choice of ham, bacon, or sausage, with onions, green peppers, mushrooms, egg, tomatoes, and American cheese inside a large flour tortilla</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Papillon's Breakfast Sandwich <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Egg, ham, spinach, feta, and Swiss cheese on a toasted English Muffin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Breakfast Sides & Juice Section -->
+            <h4 class="menu-subcategory">Breakfast Sides & Juice</h4>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Oatmeal <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">With raisins or craisins, and toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Hashbrowns or American Fries <span class="float-end text-muted">$3.49</span></h5>
+                        <p class="text-muted">Choice of hashbrowns or American fries</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Jumbo Cinnamon Roll <span class="float-end text-muted">$5.29</span></h5>
+                        <p class="text-muted">Fresh baked jumbo cinnamon roll</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>English Muffin <span class="float-end text-muted">$2.59</span></h5>
+                        <p class="text-muted">Toasted English muffin</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Toast <span class="float-end text-muted">$2.29</span></h5>
+                        <p class="text-muted">Choice of bread</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Bagel and Cream Cheese <span class="float-end text-muted">$3.99</span></h5>
+                        <p class="text-muted">Fresh bagel with cream cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Two Eggs <span class="float-end text-muted">$3.99</span></h5>
+                        <p class="text-muted">Two eggs any style</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Ham, Sausage, Kielbasa, or Bacon <span class="float-end text-muted">$4.79</span></h5>
+                        <p class="text-muted">Choice of breakfast meat</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Juice <span class="float-end text-muted">Small $2.49 / Large $3.49</span></h5>
+                        <p class="text-muted">Apple, Cranberry, Orange, or Tomato</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kids Menu Section -->
+            <div class="menu-category">
+                <i class="fas fa-child"></i> Kids Menu
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>For our guests ages ten and under. The meal includes a small soft drink and chips.<br>Substitute milk or juice for $0.49 extra. Add fries for $0.79</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Spaghetti and Meatballs <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Kid-sized portion of spaghetti with meatballs</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Corn Shell Taco <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Kid-friendly taco in a corn shell</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Grilled Cheese <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Classic grilled cheese sandwich</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Four Boneless Wings <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Four boneless chicken wings</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Chicken Strips <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Crispy chicken strips</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Peanut Butter & Jelly <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">Classic PB&J sandwich</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Pancake & Syrup <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">With 2 bacon or sausage</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>French Toast & Syrup <span class="float-end text-muted">$6.29</span></h5>
+                        <p class="text-muted">With 2 bacon or sausage</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lunch Section -->
+            <div class="menu-category">
+                <i class="fas fa-utensils"></i> Lunch
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with chips and a pickle. Substitute fries, coleslaw, or cottage cheese for $1.79<br>Add a cup of soup for $2.39</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Cajun Blue Cheeseburger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Cajun-seasoned patty grilled and topped with bacon and melted blue cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Firecracker Burger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Seasoned burger topped with pepper jack cheese, jalapeños, onions, tomatoes, & chipotle ranch sauce</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Tangler Burger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Grilled beef patty piled high with onions tangles, ranch chipotle dressing and your choice of cheese</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Gourmet Grilled Cheese <span class="float-end text-muted">$9.49</span></h5>
+                        <p class="text-muted">Served on muffin bread with bacon, tomatoes, cheddar, mozzarella, and Swiss cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Meatloaf Stacker <span class="float-end text-muted">$10.79</span></h5>
+                        <p class="text-muted">Grilled English muffin bread topped with our homemade meatloaf, mozzarella cheese, onion tanglers, and chipotle</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Boneless Chicken Wing Basket <span class="float-end text-muted">$9.49</span></h5>
+                        <p class="text-muted">Half pound of wings served with fries, coleslaw, and choice of dressing sauce</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appetizers Section -->
+            <div class="menu-category">
+                <i class="fas fa-utensils"></i> Appetizers
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Cheese Curds <span class="float-end text-muted">$9.29</span></h5>
+                        <p class="text-muted">Lightly breaded white cheese curds</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Onion Tanglers <span class="float-end text-muted">$7.49</span></h5>
+                        <p class="text-muted">Large stack of crispy tanglers served with a zesty chipotle ranch dip</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Loaded Cheese Fries <span class="float-end text-muted">$8.79</span></h5>
+                        <p class="text-muted">A meal in itself. A generous portion of crispy fries covered in melted cheese, then topped with chili, onions, and sour cream<br><small>Ask for "Unloaded Cheese Fries" for the same portion but topped only in melted cheese - $6.49</small></p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Boneless Chicken Wings <span class="float-end text-muted">$8.49</span></h5>
+                        <p class="text-muted">A basket of wings served with your choice of dipping sauce</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pasta Section -->
+            <div class="menu-category">
+                <i class="fas fa-utensils"></i> Pasta
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Available all day! Served with soup or salad, and garlic toast. Add mushrooms for $0.99</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Spaghetti & Meatballs <span class="float-end text-muted">$12.49</span></h5>
+                        <p class="text-muted">Classic spaghetti with homemade meatballs</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Friday Fish Fry Section -->
+            <div class="menu-category">
+                <i class="fas fa-fish"></i> Friday Fish Fry
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Baked Haddock <span class="float-end text-muted">$12.99</span></h5>
+                        <p class="text-muted">Fresh baked haddock</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Beer Battered Fish <span class="float-end text-muted">$13.99</span></h5>
+                        <p class="text-muted">All you can eat beer battered fish</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Shrimp Dinner <span class="float-end text-muted">$13.99</span></h5>
+                        <p class="text-muted">Fresh shrimp dinner</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Friday Lunch Section -->
+            <h4 class="menu-subcategory">Friday Lunch</h4>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Includes fries and slaw</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>3pc Beer Battered Fish <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Three pieces of beer battered fish</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Tavern Shrimp <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Tavern-style shrimp</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Fish Sandwich <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Fresh fish sandwich</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- South of the Border Section -->
+            <div class="menu-category">
+                <i class="fas fa-pepper-hot"></i> South of the Border
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Burrito <span class="float-end text-muted">$11.79</span></h5>
+                        <p class="text-muted">Your choice of chicken, beef, or beans, with lettuce, tomatoes, cheddar cheese and black olives, wrapped in a flour tortilla. Served with refried beans and tortilla chips</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chimichanga <span class="float-end text-muted">$11.79</span></h5>
+                        <p class="text-muted">Juicy shredded beef or chicken wrapped in a tortilla shell, deep fried and covered in lettuce, tomatoes, black olives, cheddar cheese and gyro sauce</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Taco <span class="float-end text-muted">(1) $6.99 / (2) $8.99</span></h5>
+                        <p class="text-muted">Choice of seasoned beef or chicken with lettuce, tomatoes, cheddar, and salsa. Served in a deep-fried shell. Served with tortilla chips and refried beans</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Nacho Supreme <span class="float-end text-muted">$12.99</span></h5>
+                        <p class="text-muted">Crisp tortilla chips topped with seasoned beef, lettuce, tomatoes, black olives, cheese, salsa, and sour cream</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chicken Quesadilla <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Large flour tortilla filled with grilled seasoned chicken strips, melted cheese blend, lettuce, black olives, sour cream, tomatoes, and salsa<br><small>Without Chicken - $9.49</small></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Salads & Soups Section -->
+            <div class="menu-category">
+                <i class="fas fa-leaf"></i> Salads & Soups
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Salads are prepared with fresh greens and served with your favorite dressings</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Asian Salad <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Crisp lettuce topped with crispy chicken strips, cucumbers, onions, and tomatoes with a zesty Asian dressing</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chicken Salad <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Tuscan grilled chicken with tomatoes, hard-boiled egg, cucumbers, and cheddar cheese. Served with toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Taco Salad <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Tortilla shell bowl loaded with beef or chicken, tomatoes, onions, black olives, cheddar, salsa, and sour cream</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chef Salad <span class="float-end text-muted">$11.99</span></h5>
+                        <p class="text-muted">Ham, turkey, Swiss, Cheddar, American cheese, tomatoes, cucumbers, & hard-boiled egg</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Seafood Salad <span class="float-end text-muted">$12.49</span></h5>
+                        <p class="text-muted">Shrimp, crab, tomatoes, cucumbers, cheddar cheese & hard-boiled egg. Served with Texas Toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Garden Delite <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Choice of grilled chicken breast or grilled sirloin burger with cottage cheese, peaches, cucumber, tomatoes, and whole wheat toast</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Soup of the Day <span class="float-end text-muted">Bowl $4.49 / Cup $3.49</span></h5>
+                        <p class="text-muted">Ask your server about today's selection</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chili <span class="float-end text-muted">Bowl $5.49 / Cup $4.49</span></h5>
+                        <p class="text-muted">Heart-warming! Add cheese or sour cream for $0.59</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Burgers Section -->
+            <div class="menu-category">
+                <i class="fas fa-hamburger"></i> Burgers
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with chips and a pickle. Add fries, tater tots, coleslaw, or cottage cheese for $1.79<br>Fancy up your burger: add cheese, onions, mushrooms, or bacon $0.99 each. Add a cup of soup for $2.59</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Belly Buster <span class="float-end text-muted">$12.29</span></h5>
+                        <p class="text-muted">Two third-pound beef patties topped with mushrooms, onions, Swiss and American cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>California Cheeseburger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Topped with fresh lettuce, tomato, onions, mayo, and your choice of cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Mushroom Swiss Burger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Smothered in sautéed mushrooms and Swiss cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Smokehouse Burger <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Slathered in BBQ sauce and topped with bacon, ham, and cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Bacon Cheeseburger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Fresh grilled burger layered in strips of bacon</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Hamburger <span class="float-end text-muted">$8.99</span></h5>
+                        <p class="text-muted">Our third-pound patty grilled fresh when you order</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Patty Melt <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Lean ground beef grilled and served on marble rye with onions, Swiss and American cheese</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Cream Cheeseburger <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Topped with cream cheese, bacon, and onions</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sandwiches Section -->
+            <div class="menu-category">
+                <i class="fas fa-utensils"></i> Sandwiches
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with chips & a pickle. Add fries, tater tots, coleslaw, or cottage cheese for $1.79<br>Add a cup of soup for $2.59</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>BBQ Beef or Pork Sandwich <span class="float-end text-muted">$10.29</span></h5>
+                        <p class="text-muted">Tangy BBQ beef or pork piled high on a Kaiser roll</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Sweet Home Alabama Sandwich <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Tangy BBQ pork piled high with coleslaw and served on a Kaiser roll</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Hot Meatloaf, Turkey, or Beef <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">Your choice of meat, served with delicious, mashed potatoes and gravy</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Philly Cheesesteak <span class="float-end text-muted">$11.29</span></h5>
+                        <p class="text-muted">Roast beef with melted Swiss cheese, sautéed onions and peppers on a hoagie roll, served with au jus</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Chicken Swiss Sandwich <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Grilled chicken breast, Swiss, lettuce and tomato</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>B.L.T. <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Double decker served on your choice of bread</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Gyro <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Blend of beef and lamb topped with Grecian sauce, onions, and tomatoes, served on a grilled pita</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Cod Sandwich <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Breaded fillet served with chips and coleslaw</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Triple Decker Club Sandwich <span class="float-end text-muted">$11.49</span></h5>
+                        <p class="text-muted">With ham, turkey, bacon, Swiss, American cheese, lettuce, tomato, and mayo</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Harvest Chicken <span class="float-end text-muted">$10.79</span></h5>
+                        <p class="text-muted">Grilled chicken breast with sautéed spinach, Swiss cheese, and tomato on a Kaiser roll</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Homestyle Chicken Strips <span class="float-end text-muted">$9.99</span></h5>
+                        <p class="text-muted">Served with your favorite dipping sauce</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Tavern Shrimp <span class="float-end text-muted">$10.49</span></h5>
+                        <p class="text-muted">Hearty serving of buttermilk breaded shrimp. Served with fries and coleslaw</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wraps Section -->
+            <div class="menu-category">
+                <i class="fas fa-utensils"></i> Wraps
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Served with chips and a pickle. Add fries, tater tots, coleslaw, or cottage cheese for $1.79</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Three Meat Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Sliced ham, turkey and apple-smoked bacon, Swiss and American cheese, lettuce, tomatoes, and mayo</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Grilled Chicken Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Grilled seasoned chicken strips with lettuce, tomatoes, and chipotle ranch sauce</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Asian Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Crispy chicken strips, lettuce, tomatoes, cucumbers, and onions all tossed in an Asian sauce</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Cheesesteak Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Tender sliced roast beef, grilled onions, and peppers with melted Swiss cheese, served with au jus</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Bacon Lover's Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Loaded with almost a half-pound of apple-smoked bacon, along with crisp lettuce, tomatoes, and mayo</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Crispy Chicken Wrap <span class="float-end text-muted">$10.99</span></h5>
+                        <p class="text-muted">Crispy chicken breast with bacon, cheddar cheese, lettuce, tomato, and ranch dressing</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dessert Section -->
+            <div class="menu-category">
+                <i class="fas fa-ice-cream"></i> Dessert Any Time
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Strawberry Shortcake <span class="float-end text-muted">$4.29</span></h5>
+                        <p class="text-muted">Fresh strawberry shortcake</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Beverages Section -->
+            <div class="menu-category">
+                <i class="fas fa-coffee"></i> Beverages
+            </div>
+            <p class="text-muted mb-3" style="padding-left: 1rem;"><em>Proudly Serving Pepsi Products</em></p>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Soda <span class="float-end text-muted">$3.49</span></h5>
+                        <p class="text-muted">Pepsi products</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Lemonade <span class="float-end text-muted">$3.79</span></h5>
+                        <p class="text-muted">Fresh lemonade</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Iced Tea <span class="float-end text-muted">$3.79</span></h5>
+                        <p class="text-muted">Freshly brewed iced tea</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Coffee <span class="float-end text-muted">$1.99</span></h5>
+                        <p class="text-muted">Fresh brewed coffee</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="menu-item">
+                        <h5>Tea <span class="float-end text-muted">$1.99</span></h5>
+                        <p class="text-muted">Hot tea selection</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Hot Chocolate <span class="float-end text-muted">$3.79</span></h5>
+                        <p class="text-muted">With one free refill</p>
+                    </div>
+                    <div class="menu-item">
+                        <h5>Cappuccino <span class="float-end text-muted">$3.79</span></h5>
+                        <p class="text-muted">English toffee or French Vanilla</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted"><em>All breakfast items served until 3:00 PM • Prices subject to change</em></p>
+                <p class="text-muted"><small><em>Whether dining out or preparing food at home, consuming raw or undercooked meats, poultry, seafood, or eggs may increase your risk of food-borne illness.</em></small></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Visit Us</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                        <p>Sunrise Plaza Shopping Center<br>2124 Lincoln St.<br>Rhinelander, Wisconsin<br><br></p>
+                        
+                        <h4 class="mt-4"><i class="fas fa-phone"></i> Contact</h4>
+                        <p>Name: Papillon's<br>Phone: (715) 369-2736</p>
+                        
+                        <h4 class="mt-4"><i class="fas fa-clock"></i> Hours</h4>
+                        <p><strong>Tuesday - Saturday:</strong> 7:00 AM - 3:00 PM (Central Time)<br>
+                        <strong>Sunday & Monday:</strong> Closed</p>
+                        
+                        <div class="d-none d-md-block mt-4">
+                            <h4><i class="fas fa-info-circle"></i> About Our Cafe</h4>
+                            <p>Family-owned and operated since 1981, serving the Rhinelander community with pride for over 40 years.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div id="come" class="info-card">
+                        <h4>Come See Us!</h4>
+                        <p>Welcome to Papillon's Restaurant, a hidden gem nestled in the heart of Rhinelander, Wisconsin. Located at 2124 Lincoln St, this casual café stands out not only for its warm and inviting atmosphere but for its commitment to delicious, down-home cooking that has charmed both locals and seasonal visitors alike.</p>
+                        <p>As you step inside, you're greeted by the enticing aroma of breakfast delights and the welcoming smiles of a friendly staff. Regulars know that Papillon's is the perfect spot for a hearty meal, whether you’re seeking a comforting plate of Corned Beef Hash or diving into their acclaimed Biscuits and Gravy, which many claim are the best in Rhinelander. Each dish is prepared with care, ensuring it’s not just a meal but a delightful experience, reminiscent of eating with family.</p>
+                        <p>The menu doesn't stop at savory breakfasts; indulge yourself with options like their Eggs Benedict, Country Fried Steak, and creative skillets, such as the Mexican Skillet or Denver Skillet. For those with a sweet tooth, the selection of waffles and pancakes is sure to satisfy. Choosing from dishes like the fluffy Jumbo Waffle or the classic French Toast can turn any breakfast into a special occasion.</p>
+                        <p>Guests rave about the consistency of the service, mentioning how their orders arrive promptly and as requested. The ambiance is relaxed, allowing for easy conversation, making it an ideal spot for families and friends to gather. The decor may be dated, but it adds to the charm, reminding us that sometimes the best experiences are found in places that feel a bit like home.</p>
+                        <p>Whether you are a regular or visiting for the first time, Papillon's Restaurant promises a dining experience rooted in genuine hospitality and quality fare. With every dish, they celebrate the flavors of comfort food, and it's easy to see why this friendly eatery has become a staple in the community. So grab a seat, dig into a plate of hearty breakfast, and enjoy the warmth of Papillon's—where every meal feels like a family gathering.</p>
+                        
+                        <div class="d-md-none mt-3">
+                            <h4><i class="fas fa-info-circle"></i> About Our Cafe</h4>
+                            <p>Family-owned and operated since 1981, serving the Rhinelander community with pride for over 40 years.</p>
+                        </div>
+                        
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Customer Reviews</h2>
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-user-circle fa-2x me-3" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h5 class="mb-0">Sarah Johnson</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-2">"Best breakfast in Rhinelander! The biscuits and gravy are out of this world, and the service is always friendly. A must-visit spot for locals and tourists alike."</p>
+                        <small class="text-muted">2 months ago</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-user-circle fa-2x me-3" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h5 class="mb-0">Mike Thompson</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-2">"A hidden gem! Their corned beef hash is the best I've ever had. The portions are generous and the prices are reasonable. The staff treats you like family."</p>
+                        <small class="text-muted">1 month ago</small>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="info-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="fas fa-user-circle fa-2x me-3" style="color: var(--primary-color);"></i>
+                            <div>
+                                <h5 class="mb-0">Lisa Williams</h5>
+                                <div class="text-warning">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="mb-2">"Love their breakfast! The French toast is amazing, and they make the best coffee in town. The atmosphere is cozy and welcoming. Perfect for family breakfast."</p>
+                        <small class="text-muted">1 week ago</small>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="https://www.google.com/search?q=papillons+cafe+rhinelander+reviews" target="_blank" class="btn btn-primary">
+                    <i class="fab fa-google me-2"></i>Read More Reviews on Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="py-5" style="background-color: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title text-center">Find Us</h2>
+            <div class="row">
+                <div class="col-12">
+                    <div class="info-card" style="padding: 0; overflow: hidden;">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2790.853735297438!2d-89.41340812347365!3d45.63547627107841!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4d545d2751e9e999%3A0x5b38a7195252a9e1!2s2124%20Lincoln%20St%2C%20Rhinelander%2C%20WI%2054501!5e0!3m2!1sen!2sus!4v1696864431462!5m2!1sen!2sus"
+                            width="100%" 
+                            height="450" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0">&copy; 2025 Papillon's Cafe Rhinelander | Est. 1981 | Rhinelander, Wisconsin | Open Tue-Sat 7 AM - 3 PM CT</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Function to check if cafe is currently open
+        function checkOpenStatus() {
+            const now = new Date();
+            
+            // Convert to Central Time
+            const centralTime = new Date(now.toLocaleString('en-US', { timeZone: 'America/Chicago' }));
+            const hours = centralTime.getHours();
+            const minutes = centralTime.getMinutes();
+            const currentTime = hours + minutes / 60;
+            const dayOfWeek = centralTime.getDay(); // 0 = Sunday, 1 = Monday, etc.
+            
+            const openTime = 7; // 7 AM
+            const closeTime = 15; // 3 PM
+            
+            const statusElement = document.getElementById('openStatus');
+            
+            // Check if it's Sunday (0) or Monday (1)
+            if (dayOfWeek === 0 || dayOfWeek === 1) {
+                statusElement.textContent = '🔴 Closed Today (Sunday/Monday)';
+                statusElement.className = 'open-status closed';
+            } else if (currentTime >= openTime && currentTime < closeTime) {
+                statusElement.textContent = '🟢 Currently Open!';
+                statusElement.className = 'open-status open';
+            } else {
+                statusElement.textContent = '🔴 Currently Closed';
+                statusElement.className = 'open-status closed';
+            }
+        }
+        
+        // Check status on load
+        checkOpenStatus();
+        
+        // Update every minute
+        setInterval(checkOpenStatus, 60000);
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
